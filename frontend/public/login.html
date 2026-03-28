@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - OffbeatTrips</title>
+
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/custom.css">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 50%, #065f46 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-badge {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px auto;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 10px 25px rgba(13, 148, 136, 0.4);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1f2937;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 24px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: white;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 20px rgba(13, 148, 136, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(13, 148, 136, 0.5);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .error {
+      margin-top: 15px;
+      min-height: 20px;
+      font-size: 13px;
+      color: #dc2626;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      text-align: center;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="logo-badge">
+      <img 
+        src="/logo.svg" 
+        alt="OffbeatTrips Logo"
+        class="w-8 h-8 object-contain rounded-full"
+      />
+    </div>
+
+    <h1 class="brand-wordmark"><span style="color: #ffffff;">Offbeat</span><span style="color: #00a693;">Trips</span></h1>
+    <div class="subtitle brand-tagline">Your Reason to Travel</div>
+
+    <div class="divider"></div>
+
+    <form onsubmit="return false;">
+      <label>Password</label>
+      <input 
+        id="password"
+        type="password"
+        placeholder="Enter admin password"
+      />
+
+      <button 
+        id="loginBtn"
+        type="button"
+        class="btn"
+      >
+        Login →
+      </button>
+    </form>
+
+    <div id="msg" class="error"></div>
+
+    <div class="footer">
+      © 2026 OffbeatTrips • Secure Email Management
+    </div>
+
+  </div>
+
+  <script>
+    async function login(){
+      const p = document.getElementById('password').value.trim();
+      if (!p) {
+        document.getElementById('msg').textContent = 'Please enter your password';
+        return;
+      }
+      
+      try {
+        const res = await fetch('/api/login', { 
+          method:'POST', 
+          headers:{'Content-Type':'application/json'}, 
+          body: JSON.stringify({ password: p }) 
+        });
+        const j = await res.json();
+        if (res.ok){
+          window.location = '/';
+        } else {
+          document.getElementById('msg').textContent = j.message || 'Login failed';
+        }
+      } catch (e) {
+        document.getElementById('msg').textContent = 'Error: ' + e.message;
+      }
+    }
+    
+    document.getElementById('loginBtn').addEventListener('click', login);
+    document.getElementById('password').addEventListener('keydown', (e)=>{ 
+      if (e.key === 'Enter') login(); 
+    });
+  </script>
+
+</body>
+</html>

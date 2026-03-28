@@ -1,0 +1,75 @@
+/* OffbeatTrips - Clean Professional SaaS Theme */
+
+/* Smooth rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Brand styling */
+.brand-wordmark {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+}
+
+.brand-tagline {
+  font-family: Arial, sans-serif;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+/* Focus styling */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+}
+
+/* Input transitions */
+input,
+select,
+textarea {
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Buttons */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Contacts list hover */
+#contactsList li {
+  transition: background 0.2s ease;
+}
+
+#contactsList li:hover {
+  background-color: #f1f5f9;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

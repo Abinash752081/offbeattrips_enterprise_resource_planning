@@ -1,0 +1,25 @@
+# Node
+node_modules/
+frontend/node_modules/
+server/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Env / secrets
+/server/.env
+/server/.env.local
+/server/.env.production
+/server/.env.development
+/server/contacts.json
+/server/admin.json
+/cookies.txt
+/server/cookies.txt
+
+# Editor
+.vscode/
+.DS_Store
+
+# Build / deployment artifacts
+*.zip
+server/public/
+coverage/

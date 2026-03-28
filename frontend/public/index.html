@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OffbeatTrips Email Dashboard</title>
+
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/custom.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+
+  <style>
+    body {
+      background: linear-gradient(to bottom, #0f172a 0%, #1e293b 100%);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-gray-800 antialiased">
+
+<!-- Mobile menu toggle (hidden checkbox) -->
+<input id="mobileMenuToggle" type="checkbox" class="hidden peer" />
+
+<div class="flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed lg:relative inset-y-0 left-0 z-30 w-80 bg-white border-r border-gray-200 shadow-sm flex flex-col
+    transform -translate-x-full lg:translate-x-0 peer-checked:translate-x-0 transition-transform lg:transition-none duration-300">
+
+    <!-- Logo -->
+    <div class="p-6 border-b border-gray-200 flex items-center gap-3 flex-shrink-0">
+      <img src="/logo.svg" class="w-10 h-10 object-contain rounded-full" />
+      <div>
+        <h1 class="brand-wordmark text-lg font-bold text-white"><span class="text-white">Offbeat</span><span class="text-[#00a693]">Trips</span></h1>
+        <p class="brand-tagline text-xs text-slate-300">Your Reason to Travel</p>
+      </div>
+    </div>
+
+    <!-- Admin -->
+    <div class="p-4 border-b border-gray-200 flex justify-between items-center gap-2 flex-shrink-0">
+      <div id="adminEmail" class="text-sm text-gray-600 truncate"></div>
+      <div class="flex items-center gap-2">
+        <button id="openReset"
+          class="px-3 py-1 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm rounded-md transition whitespace-nowrap">
+          Reset Password
+        </button>
+        <button id="logoutBtn"
+          class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-sm rounded-md transition">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Contacts -->
+    <div class="flex-1 overflow-y-auto p-4 flex flex-col">
+
+      <div class="flex justify-between items-center mb-4 flex-shrink-0">
+        <h2 class="font-semibold text-gray-900">Saved Contacts</h2>
+        <span id="contactsCount"
+          class="bg-teal-600 text-white text-xs px-2 py-1 rounded-full">
+          0
+        </span>
+      </div>
+
+      <input id="contactSearch"
+        placeholder="Search..."
+        class="w-full border border-gray-300 rounded-md px-3 py-2 mb-3 text-sm focus:ring-1 focus:ring-teal-500 focus:border-teal-500 flex-shrink-0" />
+
+      <div class="flex gap-2 mb-4 flex-shrink-0">
+        <button id="exportCsv"
+          class="flex-1 bg-teal-600 hover:bg-teal-700 text-white text-sm py-2 rounded-md transition">
+          Export
+        </button>
+        <button id="refreshContacts"
+          class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm py-2 rounded-md transition">
+          Refresh
+        </button>
+      </div>
+
+      <ul id="contactsList" class="space-y-2 text-sm overflow-y-auto">
+        <li class="text-gray-500">Loading...</li>
+      </ul>
+
+    </div>
+  </aside>
+
+  <!-- Mobile Menu Button (Desktop Hidden) -->
+  <div class="fixed top-0 left-0 z-40 lg:hidden">
+    <label for="mobileMenuToggle" class="p-4 bg-teal-600 text-white cursor-pointer block">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </label>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 min-h-screen overflow-y-auto">
+
+    <div class="max-w-5xl mx-auto p-8">
+
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-2xl font-semibold text-gray-900">
+            Compose Email
+          </h2>
+          <p class="text-sm text-gray-500">
+            Send professional emails to guests and partners
+          </p>
+        </div>
+
+        <div class="hidden lg:flex gap-3">
+          <button id="previewBtn"
+            class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md text-sm transition">
+            Preview
+          </button>
+
+          <button id="resetBtn"
+            class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-md text-sm transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+
+        <form class="space-y-6">
+
+          <!-- Row 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Recipient Email
+              </label>
+              <input id="recipient" type="email"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-teal-500 focus:border-teal-500" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Recipient Name
+              </label>
+              <input id="name" type="text"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-teal-500 focus:border-teal-500" />
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              Subject
+            </label>
+            <input id="subject" type="text"
+              class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-teal-500 focus:border-teal-500" />
+          </div>
+
+          <!-- Template Settings -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Template
+              </label>
+              <select id="template"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-teal-500 focus:border-teal-500">
+                <option value="confirmation">Booking Confirmation</option>
+                <option value="query">Rate Query</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">
+                Salutation
+              </label>
+              <select id="salutation"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-teal-500 focus:border-teal-500">
+                <option value="Dear Guest">Dear Guest</option>
+                <option value="Dear Partner">Dear Partner</option>
+                <option value="Dear Team">Dear Team</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Template Fields -->
+          <div id="templateFields"
+            class="bg-gray-50 border border-gray-200 rounded-md p-4">
+          </div>
+
+          <!-- Actions -->
+          <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+
+            <label class="inline-flex items-center text-sm text-gray-700">
+              <input id="saveContact" type="checkbox" class="mr-2">
+              Save Contact
+            </label>
+
+            <button id="sendBtn" type="button"
+              class="px-6 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-md text-sm font-medium transition">
+              Send Email
+            </button>
+          </div>
+
+          <div id="status" class="text-sm text-teal-600 hidden"></div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- Preview Drawer -->
+<div id="previewPane" class="hidden fixed inset-0 z-40 bg-black/40 p-4 md:p-6">
+  <div class="h-full max-w-6xl mx-auto bg-white rounded-xl shadow-xl border border-gray-200 flex flex-col">
+    <div class="p-4 border-b border-gray-200 flex justify-between items-center">
+      <h3 class="text-lg font-semibold text-gray-900">Email Preview</h3>
+      <button id="closePreview"
+        class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-md transition">
+        Close
+      </button>
+    </div>
+    <iframe id="previewFrame" class="w-full flex-1 border-0 rounded-b-xl"></iframe>
+  </div>
+</div>
+
+<!-- Confirm Send Modal -->
+<div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/40 p-4">
+  <div class="max-w-lg mx-auto mt-20 bg-white border border-gray-200 rounded-xl shadow-xl p-6">
+    <h3 class="text-lg font-semibold text-gray-900 mb-3">Confirm Email</h3>
+    <div id="confirmContent" class="text-sm text-gray-700"></div>
+    <div class="mt-6 flex justify-end gap-2">
+      <button id="cancelSend"
+        class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-md transition">
+        Cancel
+      </button>
+      <button id="confirmSend"
+        class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm rounded-md transition">
+        Send
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 max-w-sm w-full pointer-events-none"></div>
+
+<script src="/main.js"></script>
+
+</body>
+</html>

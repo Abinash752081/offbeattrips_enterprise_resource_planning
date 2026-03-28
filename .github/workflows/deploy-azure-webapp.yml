@@ -1,0 +1,62 @@
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '20'
+  AZURE_WEBAPP_NAME: leadprocess-offbeattrips
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            server/package-lock.json
+
+      - name: Build frontend
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Copy frontend build into server/public
+        run: |
+          rm -rf ./server/public
+          mkdir -p ./server/public
+          cp -r ./frontend/dist/. ./server/public/
+
+      - name: Install production server dependencies
+        working-directory: ./server
+        run: npm ci --omit=dev
+
+      - name: Create deployment package
+        working-directory: ./server
+        run: |
+          shopt -s dotglob
+          zip -r ../server-deploy.zip * \
+            -x "__tests__/*" \
+               "node_modules/.cache/*" \
+               "*.log"
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./server-deploy.zip
